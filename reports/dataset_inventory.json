@@ -1,0 +1,53 @@
+{
+  "archive": "synthea_sample_data_fhir_r4_sep2019.zip",
+  "json_files": 1180,
+  "bundle_files": 1180,
+  "standalone_resource_files": 0,
+  "total_resources": 527113,
+  "malformed_files": 0,
+  "bundle_types": {
+    "transaction": 1180
+  },
+  "resource_counts": {
+    "Observation": 259929,
+    "Claim": 60970,
+    "Encounter": 46868,
+    "ExplanationOfBenefit": 46868,
+    "Procedure": 36451,
+    "DiagnosticReport": 18304,
+    "Immunization": 15013,
+    "MedicationRequest": 14102,
+    "Condition": 8766,
+    "CareTeam": 3603,
+    "CarePlan": 3603,
+    "Practitioner": 2980,
+    "Organization": 2979,
+    "Goal": 2969,
+    "Patient": 1180,
+    "ImagingStudy": 977,
+    "MedicationAdministration": 926,
+    "AllergyIntolerance": 567,
+    "Device": 58
+  },
+  "sample_resource_types": [
+    "AllergyIntolerance",
+    "CarePlan",
+    "CareTeam",
+    "Claim",
+    "Condition",
+    "Device",
+    "DiagnosticReport",
+    "Encounter",
+    "ExplanationOfBenefit",
+    "Goal",
+    "ImagingStudy",
+    "Immunization",
+    "MedicationAdministration",
+    "MedicationRequest",
+    "Observation",
+    "Organization",
+    "Patient",
+    "Practitioner",
+    "Procedure"
+  ]
+}

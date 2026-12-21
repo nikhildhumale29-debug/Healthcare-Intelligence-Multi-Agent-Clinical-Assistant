@@ -1,0 +1,134 @@
+{
+  "dataset": "synthea_sample_data_fhir_r4_sep2019.zip",
+  "bundles_analyzed": 1180,
+  "resources_analyzed": 527113,
+  "total_references": 1893646,
+  "resolved_references": 1893646,
+  "unresolved_references": 0,
+  "reference_formats": {
+    "urn_uuid": 1799910,
+    "contained": 93736
+  },
+  "resolved_by_format": {
+    "urn_uuid": 1799910,
+    "contained": 93736
+  },
+  "unresolved_by_format": {},
+  "references_by_source_type": {
+    "Encounter": 140585,
+    "Condition": 17532,
+    "CareTeam": 21618,
+    "Goal": 2969,
+    "CarePlan": 17436,
+    "Claim": 257242,
+    "ExplanationOfBenefit": 524238,
+    "MedicationRequest": 53001,
+    "Observation": 519858,
+    "Procedure": 112892,
+    "Immunization": 30026,
+    "DiagnosticReport": 190916,
+    "ImagingStudy": 1954,
+    "Device": 58,
+    "AllergyIntolerance": 567,
+    "MedicationAdministration": 2754
+  },
+  "resolved_target_resource_types": {
+    "Patient": 617313,
+    "Practitioner": 251950,
+    "Organization": 115044,
+    "Encounter": 469512,
+    "CareTeam": 3603,
+    "Condition": 72777,
+    "Goal": 2969,
+    "Claim": 46868,
+    "MedicationRequest": 14102,
+    "Observation": 154308,
+    "Immunization": 15013,
+    "Procedure": 36451
+  },
+  "source_to_target_relationships": {
+    "Encounter": {
+      "Patient": 46868,
+      "Practitioner": 46849,
+      "Organization": 46868
+    },
+    "Condition": {
+      "Patient": 8766,
+      "Encounter": 8766
+    },
+    "CareTeam": {
+      "Patient": 7206,
+      "Encounter": 3603,
+      "Practitioner": 3603,
+      "Organization": 7206
+    },
+    "Goal": {
+      "Patient": 2969
+    },
+    "CarePlan": {
+      "Patient": 3603,
+      "Encounter": 3603,
+      "CareTeam": 3603,
+      "Condition": 3658,
+      "Goal": 2969
+    },
+    "Claim": {
+      "Patient": 60970,
+      "Organization": 60970,
+      "Condition": 8766,
+      "Encounter": 60970,
+      "MedicationRequest": 14102,
+      "Immunization": 15013,
+      "Procedure": 36451
+    },
+    "ExplanationOfBenefit": {
+      "Patient": 140604,
+      "Practitioner": 187396,
+      "Claim": 46868,
+      "Condition": 8766,
+      "Encounter": 46868
+    },
+    "MedicationRequest": {
+      "Patient": 14102,
+      "Encounter": 14102,
+      "Practitioner": 14102,
+      "Condition": 10695
+    },
+    "Observation": {
+      "Patient": 259929,
+      "Encounter": 259929
+    },
+    "Procedure": {
+      "Patient": 36451,
+      "Encounter": 36451,
+      "Condition": 39990
+    },
+    "Immunization": {
+      "Patient": 15013,
+      "Encounter": 15013
+    },
+    "DiagnosticReport": {
+      "Patient": 18304,
+      "Encounter": 18304,
+      "Observation": 154308
+    },
+    "ImagingStudy": {
+      "Patient": 977,
+      "Encounter": 977
+    },
+    "Device": {
+      "Patient": 58
+    },
+    "AllergyIntolerance": {
+      "Patient": 567
+    },
+    "MedicationAdministration": {
+      "Patient": 926,
+      "Encounter": 926,
+      "Condition": 902
+    }
+  },
+  "duplicate_full_urls": 0,
+  "duplicate_resource_ids_within_bundles": 0,
+  "unresolved_examples": []
+}

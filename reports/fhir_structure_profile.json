@@ -1,0 +1,589 @@
+{
+  "dataset": "synthea_sample_data_fhir_r4_sep2019.zip",
+  "bundle_count": 1180,
+  "total_resources": 527113,
+  "resource_type_count": 19,
+  "resource_profiles": {
+    "AllergyIntolerance": {
+      "resource_count": 567,
+      "top_level_fields": {
+        "resourceType": 567,
+        "id": 567,
+        "clinicalStatus": 567,
+        "verificationStatus": 567,
+        "type": 567,
+        "category": 567,
+        "criticality": 567,
+        "code": 567,
+        "patient": 567,
+        "recordedDate": 567
+      },
+      "reference_formats": {
+        "urn_uuid": 567
+      },
+      "reference_paths": {
+        "patient.reference": 567
+      },
+      "coding_systems": {
+        "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical": 567,
+        "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification": 567,
+        "http://snomed.info/sct": 567
+      },
+      "missing_id_count": 0,
+      "duplicate_ids_within_bundle": 0
+    },
+    "CarePlan": {
+      "resource_count": 3603,
+      "top_level_fields": {
+        "resourceType": 3603,
+        "id": 3603,
+        "text": 3603,
+        "status": 3603,
+        "intent": 3603,
+        "category": 3603,
+        "subject": 3603,
+        "encounter": 3603,
+        "period": 3603,
+        "careTeam": 3603,
+        "activity": 3601,
+        "addresses": 3063,
+        "goal": 817
+      },
+      "reference_formats": {
+        "urn_uuid": 17436
+      },
+      "reference_paths": {
+        "addresses.reference": 3658,
+        "subject.reference": 3603,
+        "encounter.reference": 3603,
+        "careTeam.reference": 3603,
+        "goal.reference": 2969
+      },
+      "coding_systems": {
+        "http://snomed.info/sct": 12189
+      },
+      "missing_id_count": 0,
+      "duplicate_ids_within_bundle": 0
+    },
+    "CareTeam": {
+      "resource_count": 3603,
+      "top_level_fields": {
+        "resourceType": 3603,
+        "id": 3603,
+        "status": 3603,
+        "subject": 3603,
+        "encounter": 3603,
+        "period": 3603,
+        "participant": 3603,
+        "managingOrganization": 3603,
+        "reasonCode": 3277
+      },
+      "reference_formats": {
+        "urn_uuid": 21618
+      },
+      "reference_paths": {
+        "participant.member.reference": 10809,
+        "subject.reference": 3603,
+        "encounter.reference": 3603,
+        "managingOrganization.reference": 3603
+      },
+      "coding_systems": {
+        "http://snomed.info/sct": 20364
+      },
+      "missing_id_count": 0,
+      "duplicate_ids_within_bundle": 0
+    },
+    "Claim": {
+      "resource_count": 60970,
+      "top_level_fields": {
+        "resourceType": 60970,
+        "id": 60970,
+        "status": 60970,
+        "type": 60970,
+        "use": 60970,
+        "patient": 60970,
+        "billablePeriod": 60970,
+        "created": 60970,
+        "provider": 60970,
+        "priority": 60970,
+        "insurance": 60970,
+        "item": 60970,
+        "total": 60970,
+        "procedure": 21908,
+        "prescription": 14102,
+        "supportingInfo": 9723,
+        "diagnosis": 7884
+      },
+      "reference_formats": {
+        "urn_uuid": 257242
+      },
+      "reference_paths": {
+        "patient.reference": 60970,
+        "provider.reference": 60970,
+        "item.encounter.reference": 60970,
+        "procedure.procedureReference.reference": 36451,
+        "supportingInfo.valueReference.reference": 15013,
+        "prescription.reference": 14102,
+        "diagnosis.diagnosisReference.reference": 8766
+      },
+      "coding_systems": {
+        "http://snomed.info/sct": 106187,
+        "http://terminology.hl7.org/CodeSystem/claim-type": 60970,
+        "http://terminology.hl7.org/CodeSystem/processpriority": 60970,
+        "http://terminology.hl7.org/CodeSystem/claiminformationcategory": 15013,
+        "http://hl7.org/fhir/sid/cvx": 15013
+      },
+      "missing_id_count": 0,
+      "duplicate_ids_within_bundle": 0
+    },
+    "Condition": {
+      "resource_count": 8766,
+      "top_level_fields": {
+        "resourceType": 8766,
+        "id": 8766,
+        "clinicalStatus": 8766,
+        "verificationStatus": 8766,
+        "code": 8766,
+        "subject": 8766,
+        "encounter": 8766,
+        "onsetDateTime": 8766,
+        "recordedDate": 8766,
+        "abatementDateTime": 4598
+      },
+      "reference_formats": {
+        "urn_uuid": 17532
+      },
+      "reference_paths": {
+        "subject.reference": 8766,
+        "encounter.reference": 8766
+      },
+      "coding_systems": {
+        "http://terminology.hl7.org/CodeSystem/condition-clinical": 8766,
+        "http://terminology.hl7.org/CodeSystem/condition-ver-status": 8766,
+        "http://snomed.info/sct": 8766
+      },
+      "missing_id_count": 0,
+      "duplicate_ids_within_bundle": 0
+    },
+    "Device": {
+      "resource_count": 58,
+      "top_level_fields": {
+        "resourceType": 58,
+        "id": 58,
+        "udiCarrier": 58,
+        "status": 58,
+        "distinctIdentifier": 58,
+        "manufactureDate": 58,
+        "expirationDate": 58,
+        "lotNumber": 58,
+        "serialNumber": 58,
+        "deviceName": 58,
+        "type": 58,
+        "patient": 58
+      },
+      "reference_formats": {
+        "urn_uuid": 58
+      },
+      "reference_paths": {
+        "patient.reference": 58
+      },
+      "coding_systems": {
+        "http://snomed.info/sct": 58
+      },
+      "missing_id_count": 0,
+      "duplicate_ids_within_bundle": 0
+    },
+    "DiagnosticReport": {
+      "resource_count": 18304,
+      "top_level_fields": {
+        "resourceType": 18304,
+        "id": 18304,
+        "status": 18304,
+        "category": 18304,
+        "code": 18304,
+        "subject": 18304,
+        "encounter": 18304,
+        "effectiveDateTime": 18304,
+        "issued": 18304,
+        "result": 18304
+      },
+      "reference_formats": {
+        "urn_uuid": 190916
+      },
+      "reference_paths": {
+        "result.reference": 154308,
+        "subject.reference": 18304,
+        "encounter.reference": 18304
+      },
+      "coding_systems": {
+        "http://terminology.hl7.org/CodeSystem/v2-0074": 18304,
+        "http://loinc.org": 18304
+      },
+      "missing_id_count": 0,
+      "duplicate_ids_within_bundle": 0
+    },
+    "Encounter": {
+      "resource_count": 46868,
+      "top_level_fields": {
+        "resourceType": 46868,
+        "id": 46868,
+        "status": 46868,
+        "class": 46868,
+        "type": 46868,
+        "subject": 46868,
+        "period": 46868,
+        "serviceProvider": 46868,
+        "participant": 46849,
+        "reasonCode": 13422,
+        "hospitalization": 158
+      },
+      "reference_formats": {
+        "urn_uuid": 140585
+      },
+      "reference_paths": {
+        "subject.reference": 46868,
+        "serviceProvider.reference": 46868,
+        "participant.individual.reference": 46849
+      },
+      "coding_systems": {
+        "http://snomed.info/sct": 60290,
+        "http://terminology.hl7.org/CodeSystem/v3-ActCode": 46868,
+        "http://www.nubc.org/patient-discharge": 158
+      },
+      "missing_id_count": 0,
+      "duplicate_ids_within_bundle": 0
+    },
+    "ExplanationOfBenefit": {
+      "resource_count": 46868,
+      "top_level_fields": {
+        "resourceType": 46868,
+        "id": 46868,
+        "contained": 46868,
+        "identifier": 46868,
+        "status": 46868,
+        "type": 46868,
+        "use": 46868,
+        "patient": 46868,
+        "billablePeriod": 46868,
+        "created": 46868,
+        "insurer": 46868,
+        "provider": 46868,
+        "referral": 46868,
+        "claim": 46868,
+        "outcome": 46868,
+        "careTeam": 46868,
+        "insurance": 46868,
+        "item": 46868,
+        "total": 46868,
+        "payment": 46868,
+        "diagnosis": 7884
+      },
+      "reference_formats": {
+        "urn_uuid": 430502,
+        "other": 93736
+      },
+      "reference_paths": {
+        "contained.subject.reference": 46868,
+        "contained.beneficiary.reference": 46868,
+        "patient.reference": 46868,
+        "referral.reference": 46868,
+        "claim.reference": 46868,
+        "insurance.coverage.reference": 46868,
+        "item.encounter.reference": 46868,
+        "contained.requester.reference": 46849,
+        "contained.performer.reference": 46849,
+        "provider.reference": 46849,
+        "careTeam.provider.reference": 46849,
+        "diagnosis.diagnosisReference.reference": 8766
+      },
+      "coding_systems": {
+        "https://bluebutton.cms.gov/resources/codesystem/adjudication": 308784,
+        "https://bluebutton.cms.gov/resources/variables/line_cms_type_srvc_cd": 107098,
+        "http://terminology.hl7.org/CodeSystem/ex-serviceplace": 107098,
+        "http://snomed.info/sct": 92085,
+        "https://bluebutton.cms.gov/resources/variables/clm_id": 46868,
+        "https://bluebutton.cms.gov/resources/identifier/claim-group": 46868,
+        "http://terminology.hl7.org/CodeSystem/claim-type": 46868,
+        "http://terminology.hl7.org/CodeSystem/claimcareteamrole": 46868,
+        "http://terminology.hl7.org/CodeSystem/adjudication": 46868,
+        "http://hl7.org/fhir/sid/cvx": 15013,
+        "http://terminology.hl7.org/CodeSystem/ex-diagnosistype": 8766
+      },
+      "missing_id_count": 0,
+      "duplicate_ids_within_bundle": 0
+    },
+    "Goal": {
+      "resource_count": 2969,
+      "top_level_fields": {
+        "resourceType": 2969,
+        "id": 2969,
+        "lifecycleStatus": 2969,
+        "achievementStatus": 2969,
+        "description": 2969,
+        "subject": 2969
+      },
+      "reference_formats": {
+        "urn_uuid": 2969
+      },
+      "reference_paths": {
+        "subject.reference": 2969
+      },
+      "coding_systems": {
+        "http://terminology.hl7.org/CodeSystem/goal-achievement": 2969
+      },
+      "missing_id_count": 0,
+      "duplicate_ids_within_bundle": 0
+    },
+    "ImagingStudy": {
+      "resource_count": 977,
+      "top_level_fields": {
+        "resourceType": 977,
+        "id": 977,
+        "identifier": 977,
+        "status": 977,
+        "subject": 977,
+        "encounter": 977,
+        "started": 977,
+        "numberOfSeries": 977,
+        "numberOfInstances": 977,
+        "series": 977
+      },
+      "reference_formats": {
+        "urn_uuid": 1954
+      },
+      "reference_paths": {
+        "subject.reference": 977,
+        "encounter.reference": 977
+      },
+      "coding_systems": {
+        "urn:ietf:rfc:3986": 182370,
+        "http://dicom.nema.org/resources/ontology/DCM": 977,
+        "http://snomed.info/sct": 977
+      },
+      "missing_id_count": 0,
+      "duplicate_ids_within_bundle": 0
+    },
+    "Immunization": {
+      "resource_count": 15013,
+      "top_level_fields": {
+        "resourceType": 15013,
+        "id": 15013,
+        "status": 15013,
+        "vaccineCode": 15013,
+        "patient": 15013,
+        "encounter": 15013,
+        "occurrenceDateTime": 15013,
+        "primarySource": 15013
+      },
+      "reference_formats": {
+        "urn_uuid": 30026
+      },
+      "reference_paths": {
+        "patient.reference": 15013,
+        "encounter.reference": 15013
+      },
+      "coding_systems": {
+        "http://hl7.org/fhir/sid/cvx": 15013
+      },
+      "missing_id_count": 0,
+      "duplicate_ids_within_bundle": 0
+    },
+    "MedicationAdministration": {
+      "resource_count": 926,
+      "top_level_fields": {
+        "resourceType": 926,
+        "id": 926,
+        "status": 926,
+        "medicationCodeableConcept": 926,
+        "subject": 926,
+        "context": 926,
+        "effectiveDateTime": 926,
+        "reasonReference": 902
+      },
+      "reference_formats": {
+        "urn_uuid": 2754
+      },
+      "reference_paths": {
+        "subject.reference": 926,
+        "context.reference": 926,
+        "reasonReference.reference": 902
+      },
+      "coding_systems": {
+        "http://www.nlm.nih.gov/research/umls/rxnorm": 926
+      },
+      "missing_id_count": 0,
+      "duplicate_ids_within_bundle": 0
+    },
+    "MedicationRequest": {
+      "resource_count": 14102,
+      "top_level_fields": {
+        "resourceType": 14102,
+        "id": 14102,
+        "status": 14102,
+        "intent": 14102,
+        "medicationCodeableConcept": 14102,
+        "subject": 14102,
+        "encounter": 14102,
+        "authoredOn": 14102,
+        "requester": 14102,
+        "reasonReference": 10406,
+        "dosageInstruction": 4016
+      },
+      "reference_formats": {
+        "urn_uuid": 53001
+      },
+      "reference_paths": {
+        "subject.reference": 14102,
+        "encounter.reference": 14102,
+        "requester.reference": 14102,
+        "reasonReference.reference": 10695
+      },
+      "coding_systems": {
+        "http://www.nlm.nih.gov/research/umls/rxnorm": 14102,
+        "http://terminology.hl7.org/CodeSystem/dose-rate-type": 2796,
+        "http://snomed.info/sct": 180
+      },
+      "missing_id_count": 0,
+      "duplicate_ids_within_bundle": 0
+    },
+    "Observation": {
+      "resource_count": 259929,
+      "top_level_fields": {
+        "resourceType": 259929,
+        "id": 259929,
+        "status": 259929,
+        "category": 259929,
+        "code": 259929,
+        "subject": 259929,
+        "encounter": 259929,
+        "effectiveDateTime": 259929,
+        "issued": 259929,
+        "valueQuantity": 223503,
+        "valueCodeableConcept": 23137,
+        "component": 12842,
+        "valueString": 447
+      },
+      "reference_formats": {
+        "urn_uuid": 519858
+      },
+      "reference_paths": {
+        "subject.reference": 259929,
+        "encounter.reference": 259929
+      },
+      "coding_systems": {
+        "http://loinc.org": 285613,
+        "http://terminology.hl7.org/CodeSystem/observation-category": 259929,
+        "http://unitsofmeasure.org": 249187,
+        "http://snomed.info/sct": 23137
+      },
+      "missing_id_count": 0,
+      "duplicate_ids_within_bundle": 0
+    },
+    "Organization": {
+      "resource_count": 2979,
+      "top_level_fields": {
+        "resourceType": 2979,
+        "id": 2979,
+        "identifier": 2979,
+        "active": 2979,
+        "type": 2979,
+        "name": 2979,
+        "address": 2979,
+        "telecom": 2741
+      },
+      "reference_formats": {},
+      "reference_paths": {},
+      "coding_systems": {
+        "https://github.com/synthetichealth/synthea": 2979,
+        "http://terminology.hl7.org/CodeSystem/organization-type": 2979,
+        "phone": 2741
+      },
+      "missing_id_count": 0,
+      "duplicate_ids_within_bundle": 0
+    },
+    "Patient": {
+      "resource_count": 1180,
+      "top_level_fields": {
+        "resourceType": 1180,
+        "id": 1180,
+        "text": 1180,
+        "extension": 1180,
+        "identifier": 1180,
+        "name": 1180,
+        "telecom": 1180,
+        "gender": 1180,
+        "birthDate": 1180,
+        "address": 1180,
+        "maritalStatus": 1180,
+        "communication": 1180,
+        "multipleBirthBoolean": 1159,
+        "deceasedDateTime": 180,
+        "multipleBirthInteger": 21
+      },
+      "reference_formats": {},
+      "reference_paths": {},
+      "coding_systems": {
+        "http://terminology.hl7.org/CodeSystem/v2-0203": 4229,
+        "urn:oid:2.16.840.1.113883.6.238": 2360,
+        "https://github.com/synthetichealth/synthea": 1180,
+        "http://hospital.smarthealthit.org": 1180,
+        "http://hl7.org/fhir/sid/us-ssn": 1180,
+        "phone": 1180,
+        "http://terminology.hl7.org/CodeSystem/v3-MaritalStatus": 1180,
+        "urn:ietf:bcp:47": 1173,
+        "urn:oid:2.16.840.1.113883.4.3.25": 960,
+        "http://standardhealthrecord.org/fhir/StructureDefinition/passportNumber": 909,
+        "http://id.loc.gov/vocabulary/iso639-1": 7
+      },
+      "missing_id_count": 0,
+      "duplicate_ids_within_bundle": 0
+    },
+    "Practitioner": {
+      "resource_count": 2980,
+      "top_level_fields": {
+        "resourceType": 2980,
+        "id": 2980,
+        "identifier": 2980,
+        "active": 2980,
+        "name": 2980,
+        "telecom": 2980,
+        "address": 2980,
+        "gender": 2980
+      },
+      "reference_formats": {},
+      "reference_paths": {},
+      "coding_systems": {
+        "http://hl7.org/fhir/sid/us-npi": 2980,
+        "email": 2980
+      },
+      "missing_id_count": 0,
+      "duplicate_ids_within_bundle": 0
+    },
+    "Procedure": {
+      "resource_count": 36451,
+      "top_level_fields": {
+        "resourceType": 36451,
+        "id": 36451,
+        "status": 36451,
+        "code": 36451,
+        "subject": 36451,
+        "encounter": 36451,
+        "performedPeriod": 36451,
+        "reasonReference": 19708
+      },
+      "reference_formats": {
+        "urn_uuid": 112892
+      },
+      "reference_paths": {
+        "reasonReference.reference": 39990,
+        "subject.reference": 36451,
+        "encounter.reference": 36451
+      },
+      "coding_systems": {
+        "http://snomed.info/sct": 36451
+      },
+      "missing_id_count": 0,
+      "duplicate_ids_within_bundle": 0
+    }
+  }
+}

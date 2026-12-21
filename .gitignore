@@ -1,7 +1,60 @@
-﻿venv/
-.venv/
+
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*.pyo
+
+# Virtual environments
+venv/
+.venv/
+
+# Environment variables and secrets
 .env
+.env.*
+!.env.example
 .apienv/
+
+# Jupyter
 .ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+
+# Testing and type checking
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Logs
+*.log
+logs/
+
+# Data
+data/raw/
+data/processed/
+*.zip
+
+# Database
+*.db
+*.sqlite3
+
+# Model files
+*.bin
+*.safetensors
+*.pt
+*.onnx
+
+# Python build artifacts
+*.egg-info/
+build/
+dist/
+
+# Local backup files
+*.bak
+
+# Operating system
+.DS_Store
+Thumbs.db
