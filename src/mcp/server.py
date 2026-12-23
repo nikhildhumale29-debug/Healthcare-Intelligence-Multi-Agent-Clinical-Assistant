@@ -87,5 +87,28 @@ def ask_about_patient(patient_id: int, question: str) -> Any:
     )
 
 
+@server.tool()
+def send_appointment_update(
+    patient_id: int,
+    appointment_time: str,
+    status: Literal["scheduled", "rescheduled", "cancelled"],
+    note: str = "",
+) -> Any:
+    """Email a patient about an appointment. This really sends an email.
+
+    Confirm the patient, time and status with the user before calling.
+    appointment_time is ISO 8601 with offset, e.g. 2027-01-05T10:30:00+05:30.
+    """
+    return call(
+        "POST",
+        f"/patients/{int(patient_id)}/appointment-notice",
+        json={
+            "appointment_time": appointment_time,
+            "status": status,
+            "note": note,
+        },
+    )
+
+
 if __name__ == "__main__":
     server.run()

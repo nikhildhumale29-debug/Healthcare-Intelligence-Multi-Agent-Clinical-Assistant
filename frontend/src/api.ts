@@ -8,7 +8,12 @@ export type User = {
 
 export type Page<T> = { total: number; limit: number; offset: number; items: T[] };
 
-export type Patient = { id: number; gender: string | null; birth_date: string | null };
+export type Patient = {
+  id: number;
+  display_name: string | null;
+  gender: string | null;
+  birth_date: string | null;
+};
 
 export type Answer = {
   agent: string;

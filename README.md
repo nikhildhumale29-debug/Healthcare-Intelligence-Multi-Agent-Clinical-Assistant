@@ -62,9 +62,13 @@ and easy to test.
 |---|---|
 | Patient | Only their own record; can stop or restart sharing |
 | Professional | Records of patients who have not stopped sharing |
-| Admin | No clinical data |
+| Admin | Appointments, professional availability, names and emails; no medical records |
 
 Sharing is on by default in this demo.
+
+An admin can pick the sender address for emails. In an emergency, an admin who
+also has `BREAK_GLASS_KEY` can open all records for 15 minutes, including those
+of patients who stopped sharing. Each use and reason is written to the audit log.
 
 ## Password reset
 
@@ -87,7 +91,8 @@ docker compose exec consumer python -m src.streaming.producer --patient 1
 
 ## MCP server
 
-`src/mcp/server.py` offers three tools to MCP clients. It signs in with
+`src/mcp/server.py` offers four tools to MCP clients: list patients, read a
+record, ask a question, and email a patient an appointment update. It signs in with
 `MCP_EMAIL` and `MCP_PASSWORD`, so roles, consent and audit logging apply.
 Example client settings (use your own paths and account):
 

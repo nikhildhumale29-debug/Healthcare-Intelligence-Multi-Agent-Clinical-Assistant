@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 
 from src.database.connection import get_db
 from src.database.models import User
-from src.security import audit, sessions
+from src.security import audit, breakglass, sessions
 from src.security.access import CurrentUser
 from src.security.passwords import verify_password
 
@@ -61,6 +61,7 @@ def login(
 @router.post("/logout", status_code=204)
 def logout(request: Request, response: Response, user: CurrentUser):
     sessions.delete_session(request.cookies.get(sessions.COOKIE_NAME))
+    breakglass.stop(user.id)
     audit.record("logout", allowed=True, user_id=user.id)
     response.delete_cookie(sessions.COOKIE_NAME)
 

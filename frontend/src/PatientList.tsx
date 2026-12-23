@@ -1,11 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import { api, type Page, type Patient } from "./api";
 import { Pager } from "./Pager";
 
 export function PatientList() {
   const [offset, setOffset] = useState(0);
+  const base = useLocation().pathname.startsWith("/admin") ? "/admin" : "/professional";
   const { data, error } = useQuery({
     queryKey: ["patients", offset],
     queryFn: () => api<Page<Patient>>(`/patients?limit=20&offset=${offset}`),
@@ -24,7 +25,7 @@ export function PatientList() {
         <tbody>
           {data.items.map((p) => (
             <tr key={p.id}>
-              <td><Link to={`/professional/patients/${p.id}`}>Patient {p.id}</Link></td>
+              <td><Link to={`${base}/patients/${p.id}`}>{p.display_name ?? `Patient ${p.id}`}</Link> <span className="muted">#{p.id}</span></td>
               <td>{p.gender ?? "-"}</td>
               <td>{p.birth_date ?? "-"}</td>
             </tr>

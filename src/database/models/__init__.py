@@ -10,6 +10,9 @@ from src.database.models.document import DocumentChunk
 from src.database.models.consent import Consent
 from src.database.models.item import ClinicalItem
 from src.database.models.live import LiveReading
+from src.database.models.appointment import Appointment, AppointmentLog
+from src.database.models.setting import AppSetting
+from src.database.models.shift import DoctorShift
 
 __all__ = [
     "Patient",
@@ -23,4 +26,8 @@ __all__ = [
     "Consent",
     "ClinicalItem",
     "LiveReading",
+    "Appointment",
+    "AppointmentLog",
+    "AppSetting",
+    "DoctorShift",
 ]

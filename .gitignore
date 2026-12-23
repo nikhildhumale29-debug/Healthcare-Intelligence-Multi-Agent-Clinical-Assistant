@@ -55,6 +55,9 @@ dist/
 # Frontend
 node_modules/
 
+# Demo logins with plain passwords
+demo_accounts.csv
+
 # Local backup files
 *.bak
 

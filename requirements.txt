@@ -12,6 +12,7 @@ langchain
 langgraph
 mcp>=2,<3
 confluent-kafka
+tzdata
 streamlit
 python-dotenv
 pytest

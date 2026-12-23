@@ -25,7 +25,11 @@ from src.database.models import (
     Observation,
     Patient,
 )
-from src.security.access import require_patient_access, require_professional
+from src.security.access import (
+    CurrentUser,
+    require_patient_access,
+    require_professional,
+)
 
 router = APIRouter(prefix="/patients", tags=["patients"])
 
@@ -53,10 +57,14 @@ def _patient_or_404(db: Session, patient_id: int) -> Patient:
     response_model=Page[PatientOut],
     dependencies=[Depends(require_professional)],
 )
-def list_patients(db: Db, limit: Limit = 20, offset: Offset = 0):
+def list_patients(
+    db: Db, user: CurrentUser, limit: Limit = 20, offset: Offset = 0
+):
     # Leave out patients who have withdrawn consent.
     blocked = select(Consent.patient_id).where(Consent.sharing_allowed.is_(False))
-    query = select(Patient).where(Patient.id.not_in(blocked))
+    query = select(Patient)
+    if user.role != "admin":  # an admin is here only in an emergency
+        query = query.where(Patient.id.not_in(blocked))
     return _page(db, query, [Patient.id], limit, offset)
 
 

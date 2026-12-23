@@ -1,7 +1,10 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
-import { Navigate, Outlet, Route, Routes, useNavigate, useParams } from "react-router";
+import { Link, Navigate, Outlet, Route, Routes, useNavigate, useParams } from "react-router";
+import { Account } from "./Account";
+import { Admin } from "./Admin";
 import { api, homeFor, useMe, type User } from "./api";
+import { Availability } from "./Availability";
 import { Login } from "./Login";
 import { ForgotPassword, ResetPassword } from "./PasswordPages";
 import { PatientList } from "./PatientList";
@@ -32,6 +35,18 @@ function RoleGuard({ role }: { role: User["role"] }) {
       <header className="row">
         <a href={homeFor(user)}>Healthcare Assistant</a>
         <span className="muted">{user.email} ({user.role})</span>
+        {user.role === "professional" && (
+          <>
+            <Link to="/professional">Patients</Link>
+            <Link to="/professional/account">My account</Link>
+          </>
+        )}
+        {user.role === "admin" && (
+          <>
+            <Link to="/admin">Dashboard</Link>
+            <Link to="/admin/availability">Availability</Link>
+          </>
+        )}
         <button onClick={toggle}>Theme</button>
         <button onClick={logout}>Log out</button>
       </header>
@@ -56,12 +71,17 @@ export function App() {
       <Route path="/professional" element={<RoleGuard role="professional" />}>
         <Route index element={<PatientList />} />
         <Route path="patients/:patientId" element={<Record />} />
+        <Route path="account" element={<Account />} />
       </Route>
       <Route path="/patient/:patientId" element={<RoleGuard role="patient" />}>
         <Route index element={<Record />} />
       </Route>
       <Route path="/admin" element={<RoleGuard role="admin" />}>
-        <Route index element={<p className="card">Admins have no access to clinical data.</p>} />
+        <Route index element={<Admin />} />
+        <Route path="availability" element={<Availability />} />
+        {/* The backend refuses these unless emergency access is active. */}
+        <Route path="patients" element={<PatientList />} />
+        <Route path="patients/:patientId" element={<Record />} />
       </Route>
       <Route path="*" element={<Navigate to="/login" replace />} />
     </Routes>

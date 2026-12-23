@@ -21,4 +21,8 @@ def test_models_map_to_expected_tables() -> None:
         "clinical.consents",
         "clinical.clinical_items",
         "clinical.live_readings",
+        "clinical.appointments",
+        "clinical.appointment_log",
+        "clinical.app_settings",
+        "clinical.doctor_shifts",
     }

@@ -7,11 +7,12 @@ import pytest
 from src.mcp import server
 
 
-def test_offers_three_tools() -> None:
+def test_offers_the_expected_tools() -> None:
     tools = asyncio.run(server.server.list_tools())
 
     assert {t.name for t in tools} == {
         "list_patients", "get_record", "ask_about_patient",
+        "send_appointment_update",
     }
 
 

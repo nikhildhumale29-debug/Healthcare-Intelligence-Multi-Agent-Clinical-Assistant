@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 
 from src.database.connection import get_db
 from src.database.models import Consent, User
-from src.security import audit, sessions
+from src.security import audit, breakglass, sessions
 
 
 def current_user(
@@ -24,8 +24,10 @@ CurrentUser = Annotated[User, Depends(current_user)]
 
 
 def require_professional(user: CurrentUser) -> User:
-    allowed = user.role == "professional"
-    audit.record("list_patients", allowed=allowed, user_id=user.id)
+    emergency = user.role == "admin" and breakglass.seconds_left(user.id) > 0
+    allowed = user.role == "professional" or emergency
+    action = "break_glass_list" if emergency else "list_patients"
+    audit.record(action, allowed=allowed, user_id=user.id)
     if not allowed:
         raise HTTPException(status_code=403, detail="Not allowed")
     return user
@@ -40,10 +42,15 @@ def require_patient_access(
     if user.role == "professional":
         consent = db.get(Consent, patient_id)
         allowed = consent is None or consent.sharing_allowed
+    elif user.role == "admin":
+        allowed = breakglass.seconds_left(user.id) > 0
     else:
         allowed = user.role == "patient" and user.patient_id == patient_id
     audit.record(
-        "read_patient", allowed=allowed, user_id=user.id, patient_id=patient_id
+        "break_glass_read" if user.role == "admin" else "read_patient",
+        allowed=allowed,
+        user_id=user.id,
+        patient_id=patient_id,
     )
     if not allowed:
         raise HTTPException(status_code=403, detail="Not allowed")

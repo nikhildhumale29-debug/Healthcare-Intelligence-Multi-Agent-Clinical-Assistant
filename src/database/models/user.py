@@ -2,7 +2,15 @@
 
 from datetime import datetime
 
-from sqlalchemy import CheckConstraint, DateTime, ForeignKey, String, Text, func
+from sqlalchemy import (
+    CheckConstraint,
+    DateTime,
+    ForeignKey,
+    String,
+    Text,
+    func,
+    true,
+)
 from sqlalchemy.orm import Mapped, mapped_column
 
 from src.database.base import Base
@@ -28,6 +36,9 @@ class User(Base):
         ForeignKey("clinical.patients.id", ondelete="RESTRICT"), nullable=True
     )
     active: Mapped[bool] = mapped_column(nullable=False, default=True)
+    full_name: Mapped[str | None] = mapped_column(String(120))
+    # Whether a professional can take new appointments.
+    available: Mapped[bool] = mapped_column(nullable=False, server_default=true())
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=func.now()
     )

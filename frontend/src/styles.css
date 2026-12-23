@@ -38,3 +38,5 @@ th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); }
 .error { color: #d4483b; min-height: 1em; }
 .answer { white-space: pre-wrap; }
 .turn { border-bottom: 1px solid var(--line); padding: 8px 0; }
+main > .card { margin-bottom: 16px; }
+select { padding: 8px; max-width: 100%; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--text); }

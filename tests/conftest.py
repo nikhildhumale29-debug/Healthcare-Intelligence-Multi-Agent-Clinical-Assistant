@@ -45,6 +45,12 @@ def make_client():
 
 
 @pytest.fixture
+def password() -> str:
+    """The password of users made by make_client."""
+    return PASSWORD
+
+
+@pytest.fixture
 def two_patient_ids():
     from sqlalchemy import select
 

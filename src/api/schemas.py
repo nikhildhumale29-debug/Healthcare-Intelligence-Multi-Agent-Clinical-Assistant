@@ -14,6 +14,7 @@ class FromModel(BaseModel):
 
 class PatientOut(FromModel):
     id: int
+    display_name: str | None
     gender: str | None
     birth_date: date | None
 

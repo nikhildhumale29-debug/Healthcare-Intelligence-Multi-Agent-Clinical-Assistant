@@ -41,6 +41,9 @@ class Patient(Base):
         index=True,
     )
 
+    # A made-up name for the demo; not taken from the dataset.
+    display_name: Mapped[str | None] = mapped_column(String(120))
+
     gender: Mapped[str | None] = mapped_column(
         String(32),
         nullable=True,
