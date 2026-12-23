@@ -1,0 +1,8 @@
+# Only these are needed by the backend image. Secrets and data stay out.
+*
+!requirements.txt
+!alembic.ini
+!migrations
+!src
+!scripts
+**/__pycache__

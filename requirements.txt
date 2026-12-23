@@ -6,7 +6,8 @@ sqlalchemy
 psycopg[binary]
 alembic
 redis
-qdrant-client
+pgvector
+argon2-cffi
 langchain
 langgraph
 mcp

@@ -52,6 +52,9 @@ data/processed/
 build/
 dist/
 
+# Frontend
+node_modules/
+
 # Local backup files
 *.bak
 
