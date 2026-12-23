@@ -28,8 +28,16 @@ def create_session(user_id: int) -> str:
     with client.pipeline() as pipe:
         pipe.hset(key, mapping={"user_id": user_id, "created": int(time.time())})
         pipe.expire(key, IDLE_SECONDS)
+        # Remember the user's sessions so they can all be ended at once.
+        pipe.sadd(f"user_sessions:{user_id}", key)
+        pipe.expire(f"user_sessions:{user_id}", ABSOLUTE_SECONDS)
         pipe.execute()
     return token
+
+
+def delete_user_sessions(user_id: int) -> None:
+    index = f"user_sessions:{user_id}"
+    client.delete(index, *client.smembers(index))
 
 
 def read_session(token: str | None) -> int | None:

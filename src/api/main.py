@@ -14,6 +14,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from src.api.ask import router as ask_router
 from src.api.auth import router as auth_router
 from src.api.consent import router as consent_router
+from src.api.password import router as password_router
 from src.api.patients import router as patients_router
 from src.database.health_check import check_database_connection
 
@@ -67,4 +68,5 @@ v1.include_router(auth_router)
 v1.include_router(patients_router)
 v1.include_router(ask_router)
 v1.include_router(consent_router)
+v1.include_router(password_router)
 app.include_router(v1)

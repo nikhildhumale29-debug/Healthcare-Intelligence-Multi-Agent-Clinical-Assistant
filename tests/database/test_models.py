@@ -20,4 +20,5 @@ def test_models_map_to_expected_tables() -> None:
         "clinical.document_chunks",
         "clinical.consents",
         "clinical.clinical_items",
+        "clinical.live_readings",
     }

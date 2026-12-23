@@ -17,6 +17,15 @@ const itemTab = (label: string) => ({
 });
 
 export const TABS = {
+  live: {
+    label: "Live (simulated)",
+    columns: ["Measure", "Value", "Time"],
+    cells: (r: Row) => [
+      text(r.metric).replace("_", " "),
+      `${text(r.value)} ${text(r.unit)}`,
+      new Date(String(r.recorded_at)).toLocaleTimeString(),
+    ],
+  },
   "items/medications": itemTab("Medicines"),
   "items/allergies": itemTab("Allergies"),
   "items/procedures": itemTab("Procedures"),

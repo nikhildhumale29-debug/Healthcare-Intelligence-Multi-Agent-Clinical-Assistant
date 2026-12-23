@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { Navigate, Outlet, Route, Routes, useNavigate, useParams } from "react-router";
 import { api, homeFor, useMe, type User } from "./api";
 import { Login } from "./Login";
+import { ForgotPassword, ResetPassword } from "./PasswordPages";
 import { PatientList } from "./PatientList";
 import { Record } from "./Record";
 import { useTheme } from "./theme";
@@ -50,6 +51,8 @@ export function App() {
   return (
     <Routes>
       <Route path="/login" element={<Login />} />
+      <Route path="/forgot-password" element={<ForgotPassword />} />
+      <Route path="/reset-password" element={<ResetPassword />} />
       <Route path="/professional" element={<RoleGuard role="professional" />}>
         <Route index element={<PatientList />} />
         <Route path="patients/:patientId" element={<Record />} />

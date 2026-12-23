@@ -11,6 +11,8 @@ function Table({ patientId, tab }: { patientId: string; tab: TabName }) {
   const [offset, setOffset] = useState(0);
   const { data, error } = useQuery({
     queryKey: ["record", patientId, tab, offset],
+    // The live tab asks for new readings every 3 seconds.
+    refetchInterval: tab === "live" ? 3000 : false,
     queryFn: () => api<Page<Row>>(`/patients/${patientId}/${tab}?limit=20&offset=${offset}`),
   });
 

@@ -10,7 +10,8 @@ pgvector
 argon2-cffi
 langchain
 langgraph
-mcp
+mcp>=2,<3
+confluent-kafka
 streamlit
 python-dotenv
 pytest

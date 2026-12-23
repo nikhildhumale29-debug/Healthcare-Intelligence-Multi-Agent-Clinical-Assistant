@@ -10,6 +10,7 @@ from src.api.schemas import (
     ConditionOut,
     EncounterOut,
     ItemOut,
+    LiveOut,
     ObservationOut,
     Page,
     PatientOut,
@@ -20,6 +21,7 @@ from src.database.models import (
     Condition,
     Consent,
     Encounter,
+    LiveReading,
     Observation,
     Patient,
 )
@@ -92,6 +94,18 @@ def list_observations(
     if code:
         query = query.where(Observation.code == code)
     order = [Observation.effective_time.desc().nulls_last(), Observation.id]
+    return _page(db, query, order, limit, offset)
+
+
+@router.get(
+    "/{patient_id}/live",
+    response_model=Page[LiveOut],
+    dependencies=OwnRecord,
+)
+def list_live(patient_id: int, db: Db, limit: Limit = 20, offset: Offset = 0):
+    _patient_or_404(db, patient_id)
+    query = select(LiveReading).where(LiveReading.patient_id == patient_id)
+    order = [LiveReading.recorded_at.desc(), LiveReading.id.desc()]
     return _page(db, query, order, limit, offset)
 
 

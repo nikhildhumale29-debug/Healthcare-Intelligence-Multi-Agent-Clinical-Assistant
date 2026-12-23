@@ -2,7 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { z } from "zod";
 import { api, homeFor, type User } from "./api";
 
@@ -44,6 +44,7 @@ export function Login() {
       </label>
       <p className="error">{formState.errors.password?.message || error}</p>
       <button disabled={formState.isSubmitting}>Log in</button>
+      <p><Link to="/forgot-password">Forgot password?</Link></p>
     </form>
   );
 }

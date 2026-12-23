@@ -56,6 +56,14 @@ class ItemOut(FromModel):
     event_time: datetime | None
 
 
+class LiveOut(FromModel):
+    id: int
+    metric: str
+    value: float
+    unit: str
+    recorded_at: datetime
+
+
 class Page(BaseModel, Generic[Item]):
     total: int
     limit: int

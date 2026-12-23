@@ -66,6 +66,49 @@ and easy to test.
 
 Sharing is on by default in this demo.
 
+## Password reset
+
+Use "Forgot password?" on the login page. In this demo the email arrives in the
+Mailpit test inbox at http://127.0.0.1:8025.
+
+## Install as an app (PWA)
+
+Open the app in Chrome or Edge and choose "Install". This works on this
+computer; installing on a phone needs the app to be served over HTTPS.
+
+## Live readings (Kafka)
+
+Simulated readings go through Kafka to a consumer that saves them. Open a
+patient's "Live" tab, then run:
+
+```powershell
+docker compose exec consumer python -m src.streaming.producer --patient 1
+```
+
+## MCP server
+
+`src/mcp/server.py` offers three tools to MCP clients. It signs in with
+`MCP_EMAIL` and `MCP_PASSWORD`, so roles, consent and audit logging apply.
+Example client settings (use your own paths and account):
+
+```json
+{
+  "mcpServers": {
+    "healthcare": {
+      "command": "C:\\path\\to\\project\\venv\\Scripts\\python.exe",
+      "args": ["-m", "src.mcp.server"],
+      "env": {
+        "PYTHONPATH": "C:\\path\\to\\project",
+        "MCP_EMAIL": "professional@example.com",
+        "MCP_PASSWORD": "your-password"
+      }
+    }
+  }
+}
+```
+
+That file holds a password, so never commit it.
+
 ## Start the app
 
 Needs Docker Desktop and a `.env` file (copy `.env.example` and fill it in).
@@ -123,6 +166,7 @@ Backend tests use the local database and need the data loaded.
 
 - "Search" questions work only for patients indexed with `index_records.py`.
 - Safety checks match fixed phrases and can miss an emergency.
-- No password reset by email, mobile app (PWA), or end-to-end browser tests.
+- No end-to-end browser tests or monitoring.
+- Kafka and the test inbox have no login or encryption.
 - Local use only: no HTTPS, and Redis has no password.
 - MedicationAdministration, claims, care plans and imaging are not loaded.
