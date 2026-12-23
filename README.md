@@ -19,6 +19,53 @@ FHIR R4 records (Synthea) and ask questions about them.
 Security: Argon2id passwords, HTTP-only session cookies, roles (patient,
 professional, admin), patient consent and an audit log.
 
+## Architecture
+
+```mermaid
+flowchart TD
+    U[Browser] --> W[React app served by nginx]
+    W -->|/api| A[FastAPI backend]
+    A --> S[(Redis: sessions)]
+    A --> C{Login, role and consent checks}
+    C --> D[(PostgreSQL + pgvector)]
+    C -->|chat question| G[LangGraph router]
+    G --> SA[Safety agent]
+    G --> CA[Conditions agent]
+    G --> IA[Items agent]
+    G --> LA[Latest results agent]
+    G --> RA[Records agent: RAG]
+    CA --> D
+    IA --> D
+    LA --> D
+    RA --> D
+    CA --> L[Gemini]
+    RA --> L
+```
+
+The router uses fixed word rules, not an AI model, so routing is predictable
+and easy to test.
+
+## Example questions
+
+| Question | Agent | Calls Gemini? |
+|---|---|---|
+| List all conditions | Conditions | Yes, to write the answer |
+| What medications are recorded? | Items | No |
+| Any allergies? | Items | No |
+| What was the last body weight? | Latest results | No |
+| Has the patient had a flu shot? | Records (RAG) | Yes |
+| What medicine should I take? | Safety (declines) | No |
+
+## Who can see what
+
+| Role | Access |
+|---|---|
+| Patient | Only their own record; can stop or restart sharing |
+| Professional | Records of patients who have not stopped sharing |
+| Admin | No clinical data |
+
+Sharing is on by default in this demo.
+
 ## Start the app
 
 Needs Docker Desktop and a `.env` file (copy `.env.example` and fill it in).
