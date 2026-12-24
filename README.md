@@ -1,118 +1,54 @@
 # Healthcare AI Assistant
 
-A learning project: patients and healthcare professionals view **synthetic**
-FHIR R4 records (Synthea) and ask questions about them.
+A learning project with patient, doctor and admin screens over **synthetic**
+FHIR R4 records (Synthea), an AI assistant for questions about a record, and
+appointment management.
 
-> Not for real patients or medical decisions. Questions answered by AI are sent
-> to Google Gemini. On the free tier Google may use and review that content.
+> Not for real patients or medical decisions. AI questions and record text are
+> sent to Google Gemini. On the free tier Google may use and review that content.
 
-## Parts
+## Features
+
+| Who | What they can do |
+|---|---|
+| Patient | See their own record, ask questions, stop or restart sharing |
+| Doctor (professional) | See shared records, ask questions, view "My calendar", change their email and password |
+| Admin | Book, reschedule and cancel appointments, set doctor hours, add doctors, choose the email sender |
+
+Also: password reset by email, installable web app (PWA), simulated live
+readings through Kafka, and an MCP server for AI apps.
+
+## Technology
 
 | Part | Technology |
 |---|---|
-| Frontend | React, TypeScript, Vite |
-| Backend | FastAPI |
+| Frontend | React, TypeScript, Vite, TanStack Query |
+| Backend | Python, FastAPI, SQLAlchemy, Alembic |
 | Database | PostgreSQL with pgvector |
-| Sessions | Redis |
-| AI | LangGraph agents, Gemini, RAG |
-
-Security: Argon2id passwords, HTTP-only session cookies, roles (patient,
-professional, admin), patient consent and an audit log.
+| Sessions and limits | Redis |
+| AI | LangGraph, Gemini, RAG |
+| Streaming | Apache Kafka |
+| Email (local test) | Mailpit |
+| Running | Docker Compose |
 
 ## Architecture
 
 ```mermaid
 flowchart TD
     U[Browser] --> W[React app served by nginx]
+    M[MCP client] --> S[MCP server]
     W -->|/api| A[FastAPI backend]
-    A --> S[(Redis: sessions)]
+    S -->|/api| A
+    A --> R[(Redis)]
     A --> C{Login, role and consent checks}
     C --> D[(PostgreSQL + pgvector)]
     C -->|chat question| G[LangGraph router]
-    G --> SA[Safety agent]
-    G --> CA[Conditions agent]
-    G --> IA[Items agent]
-    G --> LA[Latest results agent]
-    G --> RA[Records agent: RAG]
-    CA --> D
-    IA --> D
-    LA --> D
-    RA --> D
-    CA --> L[Gemini]
-    RA --> L
+    G --> AG[Safety, conditions, items, latest and records agents]
+    AG --> D
+    AG --> L[Gemini]
+    A --> E[Mailpit or SMTP server]
+    P[Reading simulator] --> K[Kafka] --> N[Consumer] --> D
 ```
-
-The router uses fixed word rules, not an AI model, so routing is predictable
-and easy to test.
-
-## Example questions
-
-| Question | Agent | Calls Gemini? |
-|---|---|---|
-| List all conditions | Conditions | Yes, to write the answer |
-| What medications are recorded? | Items | No |
-| Any allergies? | Items | No |
-| What was the last body weight? | Latest results | No |
-| Has the patient had a flu shot? | Records (RAG) | Yes |
-| What medicine should I take? | Safety (declines) | No |
-
-## Who can see what
-
-| Role | Access |
-|---|---|
-| Patient | Only their own record; can stop or restart sharing |
-| Professional | Records of patients who have not stopped sharing |
-| Admin | Appointments, professional availability, names and emails; no medical records |
-
-Sharing is on by default in this demo.
-
-An admin can pick the sender address for emails. In an emergency, an admin who
-also has `BREAK_GLASS_KEY` can open all records for 15 minutes, including those
-of patients who stopped sharing. Each use and reason is written to the audit log.
-
-## Password reset
-
-Use "Forgot password?" on the login page. In this demo the email arrives in the
-Mailpit test inbox at http://127.0.0.1:8025.
-
-## Install as an app (PWA)
-
-Open the app in Chrome or Edge and choose "Install". This works on this
-computer; installing on a phone needs the app to be served over HTTPS.
-
-## Live readings (Kafka)
-
-Simulated readings go through Kafka to a consumer that saves them. Open a
-patient's "Live" tab, then run:
-
-```powershell
-docker compose exec consumer python -m src.streaming.producer --patient 1
-```
-
-## MCP server
-
-`src/mcp/server.py` offers four tools to MCP clients: list patients, read a
-record, ask a question, and email a patient an appointment update. It signs in with
-`MCP_EMAIL` and `MCP_PASSWORD`, so roles, consent and audit logging apply.
-Example client settings (use your own paths and account):
-
-```json
-{
-  "mcpServers": {
-    "healthcare": {
-      "command": "C:\\path\\to\\project\\venv\\Scripts\\python.exe",
-      "args": ["-m", "src.mcp.server"],
-      "env": {
-        "PYTHONPATH": "C:\\path\\to\\project",
-        "MCP_EMAIL": "professional@example.com",
-        "MCP_PASSWORD": "your-password"
-      }
-    }
-  }
-}
-```
-
-That file holds a password, so never commit it.
 
 ## Start the app
 
@@ -122,16 +58,18 @@ Needs Docker Desktop and a `.env` file (copy `.env.example` and fill it in).
 docker compose up -d --build --wait
 ```
 
-Open http://127.0.0.1:3000. Stop it with `docker compose stop`.
+| Address | What it is |
+|---|---|
+| http://127.0.0.1:3000 | The app |
+| http://127.0.0.1:8025 | Test inbox for all emails |
 
-If Windows refuses the port, add another one to `.env`, such as `WEB_PORT=5500`.
+Stop with `docker compose stop`. If Windows refuses port 3000, set
+`WEB_PORT=5500` in `.env`. `docker compose down -v` **deletes the database**.
 
-`docker compose down -v` **deletes the database**. Do not use `-v` unless you
-want to load everything again.
+## First-time setup (empty database)
 
-## First-time setup (new computer or empty database)
-
-Put `synthea_sample_data_fhir_r4_sep2019.zip` in `data/raw`, then:
+Put `synthea_sample_data_fhir_r4_sep2019.zip` in `data/raw`, fill in `.env`,
+then run:
 
 ```powershell
 python -m venv venv
@@ -143,35 +81,106 @@ python scripts\load_fhir_to_postgres.py
 python scripts\load_items.py
 python scripts\index_records.py --limit 5
 python scripts\create_user.py
+docker compose up -d --build --wait
 ```
 
-The setup scripts in `docker/postgres/init` run only on an empty database.
+The scripts in `docker/postgres/init` run only when the database is first made.
+
+Optional demo data: `python scripts\name_patients.py` gives made-up names, and
+`python scripts\create_demo_patients.py` makes patient logins. The latter writes
+plain passwords to `demo_accounts.csv`, which Git ignores.
 
 ## Accounts
 
 ```powershell
-python scripts\create_user.py
-python scripts\list_users.py
+python scripts\create_user.py      # patient, professional or admin
+python scripts\list_users.py       # emails and roles, never passwords
 python scripts\reset_password.py
 ```
+
+An admin can also add a doctor on the dashboard. The doctor receives a one-time
+link, valid for 24 hours, to set a password.
+
+## Appointments
+
+- Bookings for one doctor must be at least 30 minutes apart.
+- Once a doctor has upcoming hours entered, bookings must fall inside them.
+- Booking, rescheduling and cancelling send emails (times shown in UTC) and are
+  written to the appointment log.
+- Calendar times in the app use the browser's time zone. Doctor hours use
+  `Asia/Kolkata` unless `APP_TIMEZONE` is set for the backend.
+
+## Asking questions
+
+| Question | Agent | Calls Gemini? |
+|---|---|---|
+| List all conditions | Conditions | Yes |
+| What medications are recorded? | Items | No |
+| What was the last body weight? | Latest results | No |
+| Has the patient had a flu shot? | Records (RAG) | Yes |
+| What medicine should I take? | Safety (declines) | No |
+
+The router uses fixed word rules. "Records" questions work only for patients
+indexed with `scripts\index_records.py`, which also calls Gemini.
+
+## Security
+
+- Argon2id password hashes and HTTP-only session cookies.
+- Sessions end after 30 minutes idle or 4 hours in total.
+- Role checks in the backend, login rate limits and an audit log.
+- Sharing is **on by default**; a patient can switch it off.
+- Emergency access: an admin who has `BREAK_GLASS_KEY` can open all records for
+  15 minutes, including unshared ones, after giving a reason. It is audited.
+
+## Live readings (Kafka)
+
+Open a patient's "Live (simulated)" tab, then run:
+
+```powershell
+docker compose exec consumer python -m src.streaming.producer --patient 1
+```
+
+## MCP server
+
+`src/mcp/server.py` offers `list_patients`, `get_record`, `ask_about_patient`
+and `send_appointment_update`. It signs in as one user, so the same access
+rules apply. An admin login can only use the appointment email tool, unless
+emergency access is active. That tool sends an email and does not save an
+appointment.
+
+```json
+{
+  "mcpServers": {
+    "healthcare": {
+      "command": "C:\\path\\to\\project\\venv\\Scripts\\python.exe",
+      "args": ["-m", "src.mcp.server"],
+      "env": {
+        "PYTHONPATH": "C:\\path\\to\\project",
+        "MCP_EMAIL": "user@example.com",
+        "MCP_PASSWORD": "your-password"
+      }
+    }
+  }
+}
+```
+
+That settings file holds a password, so never commit it.
 
 ## Tests
 
 ```powershell
 docker compose up -d --wait postgres redis
 python -m pytest -q
-cd frontend
-npm test
-npm run build
+npm --prefix frontend test
 ```
 
 Backend tests use the local database and need the data loaded.
+`scripts\run_update.ps1` runs all tests, then rebuilds and starts the app.
 
 ## Known limits
 
-- "Search" questions work only for patients indexed with `index_records.py`.
 - Safety checks match fixed phrases and can miss an emergency.
 - No end-to-end browser tests or monitoring.
-- Kafka and the test inbox have no login or encryption.
-- Local use only: no HTTPS, and Redis has no password.
+- Local use only: no HTTPS, and Redis, Kafka and the test inbox have no login.
+- Installing the app on a phone needs HTTPS.
 - MedicationAdministration, claims, care plans and imaging are not loaded.
