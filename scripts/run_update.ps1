@@ -25,6 +25,7 @@ Invoke-Step 'python -m pip install -r requirements.txt'
 Invoke-Step 'docker compose up -d --wait postgres redis'
 Invoke-Step 'python -m alembic upgrade head'
 Invoke-Step 'python -m pytest -q'
+if (Test-Path "frontend\node_modules") { Invoke-Step 'npm --prefix frontend test' }
 Invoke-Step 'docker compose up -d --build --wait'
 
 Add-Content -Path $log -Value "`nALL STEPS PASSED" -Encoding utf8

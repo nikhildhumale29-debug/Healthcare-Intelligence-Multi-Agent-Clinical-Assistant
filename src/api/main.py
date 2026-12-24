@@ -19,6 +19,7 @@ from src.api.ask import router as ask_router
 from src.api.availability import router as availability_router
 from src.api.auth import router as auth_router
 from src.api.consent import router as consent_router
+from src.api.my_calendar import router as my_calendar_router
 from src.api.password import router as password_router
 from src.api.patients import router as patients_router
 from src.database.health_check import check_database_connection
@@ -79,4 +80,5 @@ v1.include_router(admin_router)
 v1.include_router(account_router)
 v1.include_router(admin_tools_router)
 v1.include_router(availability_router)
+v1.include_router(my_calendar_router)
 app.include_router(v1)
