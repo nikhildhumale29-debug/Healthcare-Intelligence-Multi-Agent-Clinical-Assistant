@@ -15,13 +15,15 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from src.database.base import Base
 
-ROLES = ("patient", "professional", "admin")
+ROLES = ("patient", "professional", "admin", "pathology")
 
 
 class User(Base):
     __tablename__ = "users"
     __table_args__ = (
-        CheckConstraint("role IN ('patient','professional','admin')", name="role"),
+        CheckConstraint(
+            "role IN ('patient','professional','admin','pathology')", name="role"
+        ),
         CheckConstraint(
             "role <> 'patient' OR patient_id IS NOT NULL", name="patient_link"
         ),

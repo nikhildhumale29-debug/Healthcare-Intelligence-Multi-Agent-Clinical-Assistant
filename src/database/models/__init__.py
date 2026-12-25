@@ -13,6 +13,7 @@ from src.database.models.live import LiveReading
 from src.database.models.appointment import Appointment, AppointmentLog
 from src.database.models.setting import AppSetting
 from src.database.models.shift import DoctorShift
+from src.database.models.lab import LabReport
 
 __all__ = [
     "Patient",
@@ -30,4 +31,5 @@ __all__ = [
     "AppointmentLog",
     "AppSetting",
     "DoctorShift",
+    "LabReport",
 ]

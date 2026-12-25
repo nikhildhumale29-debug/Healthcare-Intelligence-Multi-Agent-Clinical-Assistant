@@ -29,6 +29,13 @@ function Table({ patientId, tab }: { patientId: string; tab: TabName }) {
           {data.items.map((row) => (
             <tr key={String(row.id)}>
               {TABS[tab].cells(row).map((cell, i) => <td key={i}>{cell}</td>)}
+              {tab === "reports" && (
+                <td>
+                  {row.has_pdf
+                    ? <a href={`/api/v1/patients/${patientId}/reports/${row.id}/pdf`} download>Download</a>
+                    : "-"}
+                </td>
+              )}
             </tr>
           ))}
         </tbody>

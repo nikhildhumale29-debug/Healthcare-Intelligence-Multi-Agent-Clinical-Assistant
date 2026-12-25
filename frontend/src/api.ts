@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 
 export type User = {
   email: string;
-  role: "patient" | "professional" | "admin";
+  role: "patient" | "professional" | "admin" | "pathology";
   patient_id: number | null;
 };
 
@@ -54,5 +54,5 @@ export function useMe() {
 export function homeFor(user: User): string {
   if (user.role === "professional") return "/professional";
   if (user.role === "patient") return `/patient/${user.patient_id}`;
-  return "/admin";
+  return user.role === "pathology" ? "/pathology" : "/admin";
 }

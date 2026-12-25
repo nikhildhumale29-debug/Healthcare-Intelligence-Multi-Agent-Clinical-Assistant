@@ -17,6 +17,11 @@ const itemTab = (label: string) => ({
 });
 
 export const TABS = {
+  reports: {
+    label: "Lab reports",
+    columns: ["Test", "Result", "Date", "PDF"],
+    cells: (r: Row) => [text(r.test_name), text(r.result), day(r.report_date)],
+  },
   live: {
     label: "Live (simulated)",
     columns: ["Measure", "Value", "Time"],

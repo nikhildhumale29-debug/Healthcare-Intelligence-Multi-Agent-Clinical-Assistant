@@ -6,6 +6,7 @@ import { Admin } from "./Admin";
 import { api, homeFor, useMe, type User } from "./api";
 import { Availability } from "./Availability";
 import { Calendar } from "./Calendar";
+import { Lab } from "./Lab";
 import { Login } from "./Login";
 import { MyCalendar } from "./MyCalendar";
 import { ForgotPassword, ResetPassword } from "./PasswordPages";
@@ -59,6 +60,9 @@ export function App() {
       </Route>
       <Route path="/patient/:patientId" element={<RoleGuard role="patient" />}>
         <Route index element={<Record />} />
+      </Route>
+      <Route path="/pathology" element={<RoleGuard role="pathology" />}>
+        <Route index element={<Lab />} />
       </Route>
       <Route path="/admin" element={<RoleGuard role="admin" />}>
         <Route index element={<Admin />} />

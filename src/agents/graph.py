@@ -4,7 +4,7 @@ safety:     declines emergencies and requests for medical advice.
 conditions: reads ALL conditions from the database.
 latest:     reads the newest results by date (no AI model needed).
 items:      lists medicines, allergies, procedures or vaccines (no AI model).
-records:    searches the patient's records (RAG).
+records:    searches the patient's records (RAG) and checks each answer (Self-RAG).
 
 Routing uses fixed rules, so it is predictable, free and easy to test.
 """
@@ -23,6 +23,7 @@ from src.database.models import (
     Observation,
 )
 from src.retrieval.documents import condition_text
+from src.retrieval.self_rag import self_rag
 from src.retrieval.service import answer, search
 
 MAX_CONDITIONS = 100
@@ -207,8 +208,8 @@ def items_agent(state: State) -> State:
 
 
 def records_agent(state: State) -> State:
-    sources = search(state["db"], state["patient_id"], state["question"])
-    return {"agent": "records", "sources": sources}
+    text, sources = self_rag(state["db"], state["patient_id"], state["question"])
+    return {"agent": "records", "sources": sources, "answer": text}
 
 
 def respond(state: State) -> State:
@@ -232,7 +233,7 @@ def _build():
     graph.add_edge("latest", END)
     graph.add_edge("items", END)
     graph.add_edge("conditions", "respond")
-    graph.add_edge("records", "respond")
+    graph.add_edge("records", END)
     graph.add_edge("respond", END)
     return graph.compile()
 

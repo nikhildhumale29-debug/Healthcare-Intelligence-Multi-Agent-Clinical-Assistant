@@ -13,6 +13,7 @@ langgraph
 mcp>=2,<3
 confluent-kafka
 tzdata
+python-multipart
 streamlit
 python-dotenv
 pytest

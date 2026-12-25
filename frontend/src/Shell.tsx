@@ -36,6 +36,9 @@ function links(user: User): { to: string; label: string; icon: keyof typeof ICON
       { to: "/professional/account", label: "My account", icon: "account" },
     ];
   }
+  if (user.role === "pathology") {
+    return [{ to: "/pathology", label: "Lab reports", icon: "dashboard" }];
+  }
   return [{ to: `/patient/${user.patient_id}`, label: "My record", icon: "account" }];
 }
 

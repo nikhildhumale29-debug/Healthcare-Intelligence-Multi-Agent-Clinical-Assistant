@@ -14,6 +14,7 @@ appointment management.
 | Patient | See their own record, ask questions, stop or restart sharing |
 | Doctor (professional) | See shared records, ask questions, view "My calendar", change their email and password |
 | Admin | Book, reschedule and cancel appointments, set doctor hours, add doctors, choose the email sender |
+| Pathology | Add test reports with a PDF (up to 5 MB); no access to medical records |
 
 Also: password reset by email, installable web app (PWA), simulated live
 readings through Kafka, and an MCP server for AI apps.
@@ -26,7 +27,7 @@ readings through Kafka, and an MCP server for AI apps.
 | Backend | Python, FastAPI, SQLAlchemy, Alembic |
 | Database | PostgreSQL with pgvector |
 | Sessions and limits | Redis |
-| AI | LangGraph, Gemini, RAG |
+| AI | LangGraph, Gemini, RAG with Self-RAG checks |
 | Streaming | Apache Kafka |
 | Email (local test) | Mailpit |
 | Running | Docker Compose |
@@ -43,9 +44,24 @@ flowchart TD
     A --> C{Login, role and consent checks}
     C --> D[(PostgreSQL + pgvector)]
     C -->|chat question| G[LangGraph router]
-    G --> AG[Safety, conditions, items, latest and records agents]
+    G --> AG[Safety, conditions, items and latest agents]
+    G --> SR
+    subgraph SR[Records agent: Self-RAG]
+        direction TB
+        RT[Retrieve top 6 chunks] --> GR[Grade relevance]
+        GR -->|no relevant chunks| NA[Return not enough information]
+        GR -->|relevant chunks| GE[Generate answer from kept chunks]
+        GE --> CK{Supported and useful?}
+        CK -->|yes| OK[Return answer with citations]
+        CK -->|no, retry up to 2 rounds| RW[Rewrite search query]
+        RW --> RT
+        CK -->|no, rounds used up| NA
+    end
     AG --> D
-    AG --> L[Gemini]
+    RT --> D
+    GR --> L[Gemini]
+    GE --> L
+    CK --> L
     A --> E[Mailpit or SMTP server]
     P[Reading simulator] --> K[Kafka] --> N[Consumer] --> D
 ```
@@ -93,7 +109,7 @@ plain passwords to `demo_accounts.csv`, which Git ignores.
 ## Accounts
 
 ```powershell
-python scripts\create_user.py      # patient, professional or admin
+python scripts\create_user.py      # patient, professional, admin or pathology
 python scripts\list_users.py       # emails and roles, never passwords
 python scripts\reset_password.py
 ```
@@ -122,6 +138,26 @@ link, valid for 24 hours, to set a password.
 
 The router uses fixed word rules. "Records" questions work only for patients
 indexed with `scripts\index_records.py`, which also calls Gemini.
+
+### How record answers are checked (Self-RAG)
+
+Records questions use Self-RAG (`src/retrieval/self_rag.py`). Each answer goes
+through these steps:
+
+1. **Retrieve** the 6 closest chunks from the patient's indexed record.
+2. **Grade**: Gemini keeps only the chunks that help answer the question.
+3. **Generate**: Gemini answers using only the kept chunks, with citations.
+4. **Check**: Gemini checks that every claim is supported by a chunk and that
+   the answer addresses the question.
+5. **Retry**: if a check fails, the search query is rewritten and the steps run
+   again, up to 2 rounds.
+6. **Give up**: if the answer still fails, the reply is "I can't find enough
+   information in the records to answer that. Please ask a doctor." The system
+   does not guess.
+
+A records question makes several Gemini calls, so it is slower and uses more
+free-tier quota than before. To reduce this, set `MAX_ROUNDS = 1` in
+`src/retrieval/self_rag.py`.
 
 ## Security
 
@@ -180,6 +216,8 @@ Backend tests use the local database and need the data loaded.
 ## Known limits
 
 - Safety checks match fixed phrases and can miss an emergency.
+- Self-RAG reduces wrong answers but does not remove them, because Gemini also
+  grades its own answers. Clinical details should be confirmed by a doctor.
 - No end-to-end browser tests or monitoring.
 - Local use only: no HTTPS, and Redis, Kafka and the test inbox have no login.
 - Installing the app on a phone needs HTTPS.
