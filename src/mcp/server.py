@@ -110,5 +110,23 @@ def send_appointment_update(
     )
 
 
+@server.tool()
+def send_appointment_sms(
+    patient_id: int,
+    appointment_time: str,
+    status: Literal["scheduled", "rescheduled", "cancelled"],
+) -> Any:
+    """Text a patient about an appointment. This may send a real message.
+
+    Confirm the patient, time and status with the user before calling.
+    appointment_time is ISO 8601 with offset, e.g. 2027-01-05T10:30:00+05:30.
+    """
+    return call(
+        "POST",
+        f"/patients/{int(patient_id)}/appointment-sms",
+        json={"appointment_time": appointment_time, "status": status},
+    )
+
+
 if __name__ == "__main__":
     server.run()

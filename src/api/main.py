@@ -13,6 +13,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from src.api.account import router as account_router
 from src.api.admin import router as admin_router
+from src.api.admin_patients import router as admin_patients_router
 from src.api.admin_tools import router as admin_tools_router
 from src.api.appointments import router as appointments_router
 from src.api.ask import router as ask_router
@@ -23,6 +24,7 @@ from src.api.lab import router as lab_router
 from src.api.my_calendar import router as my_calendar_router
 from src.api.password import router as password_router
 from src.api.patients import router as patients_router
+from src.api.sms import router as sms_router
 from src.database.health_check import check_database_connection
 
 LOGGER = logging.getLogger("api")
@@ -80,7 +82,9 @@ v1.include_router(appointments_router)
 v1.include_router(admin_router)
 v1.include_router(account_router)
 v1.include_router(admin_tools_router)
+v1.include_router(admin_patients_router)
 v1.include_router(availability_router)
 v1.include_router(my_calendar_router)
 v1.include_router(lab_router)
+v1.include_router(sms_router)
 app.include_router(v1)

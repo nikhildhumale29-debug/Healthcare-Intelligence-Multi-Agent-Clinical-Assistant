@@ -1,13 +1,14 @@
 """Admin choices: sender address, emergency access and doctor accounts."""
 
 import secrets
+from datetime import datetime, timezone
 
 from fastapi import APIRouter, BackgroundTasks, HTTPException
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 
-from src.api.admin import Admin, Db
-from src.database.models import AppSetting, User
+from src.api.admin import Admin, Db, _save
+from src.database.models import AppSetting, Appointment, User
 from src.security import audit, breakglass, mail_settings, reset, sessions
 from src.security.passwords import hash_password
 
@@ -84,6 +85,52 @@ def change_doctor_email(
     sessions.delete_user_sessions(doctor.id)
     audit.record("professional_email_changed", allowed=True, user_id=user.id)
     _invite(tasks, doctor)  # a new link also cancels the earlier one
+
+
+@router.delete("/professionals/{doctor_id}")
+def remove_doctor(
+    doctor_id: int, tasks: BackgroundTasks, user: Admin, db: Db
+) -> dict[str, int]:
+    """Close the account of a doctor who has left. History is kept."""
+    doctor = db.get(User, doctor_id, with_for_update=True)
+    if doctor is None or doctor.role != "professional":
+        raise HTTPException(status_code=404, detail="Professional not found")
+    upcoming = list(db.scalars(
+        select(Appointment)
+        .where(
+            Appointment.professional_id == doctor.id,
+            Appointment.status != "cancelled",
+            Appointment.start_time >= datetime.now(timezone.utc),
+        )
+        .with_for_update()
+    ))
+    doctor.active = False
+    doctor.available = False
+    # Cancel their future bookings, and log and email each one.
+    for item in upcoming:
+        item.status = "cancelled"
+        _save(db, tasks, item, item.start_time, user)
+    db.commit()
+    sessions.delete_user_sessions(doctor.id)
+    reset.revoke_token(doctor.id)
+    audit.record("professional_removed", allowed=True, user_id=user.id)
+    return {"cancelled": len(upcoming)}
+
+
+@router.post("/professionals/{doctor_id}/restore", status_code=204)
+def restore_doctor(
+    doctor_id: int, tasks: BackgroundTasks, user: Admin, db: Db
+):
+    """Undo a removal. The doctor must set a new password."""
+    doctor = db.get(User, doctor_id)
+    if doctor is None or doctor.role != "professional" or doctor.active:
+        raise HTTPException(status_code=404, detail="Removed doctor not found")
+    doctor.active = True
+    doctor.available = True
+    doctor.password_hash = hash_password(secrets.token_urlsafe(32))
+    db.commit()
+    audit.record("professional_restored", allowed=True, user_id=user.id)
+    _invite(tasks, doctor)
 
 
 @router.get("/sender")

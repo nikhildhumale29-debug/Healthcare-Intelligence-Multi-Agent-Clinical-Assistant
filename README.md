@@ -159,6 +159,34 @@ A records question makes several Gemini calls, so it is slower and uses more
 free-tier quota than before. To reduce this, set `MAX_ROUNDS = 1` in
 `src/retrieval/self_rag.py`.
 
+## Sending real emails
+
+By default, emails go only to the Mailpit test inbox at http://127.0.0.1:8025.
+To send them to a real Gmail inbox, set the SMTP settings in `.env`:
+
+```
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USER=your.address@gmail.com
+SMTP_PASSWORD=your-16-character-app-password
+SMTP_FROM=your.address@gmail.com
+```
+
+1. Turn on 2-Step Verification for your Google account.
+2. Create an App Password (Google Account → Security → App passwords) and use
+   it as `SMTP_PASSWORD`. Do not use your normal Gmail password.
+3. Set the patient's email address to the Gmail address you want to test with.
+   Appointment emails go to the address stored on the patient's account.
+4. Restart with `docker compose up -d --build --wait`, then book, reschedule or
+   cancel an appointment to trigger an email.
+
+Notes:
+
+- Only send to an inbox you control, or one whose owner has agreed. This project
+  uses synthetic data and is not for real patients.
+- Never commit `.env` or the app password. `.env` is in `.gitignore`.
+- Emails show times in UTC.
+
 ## Security
 
 - Argon2id password hashes and HTTP-only session cookies.

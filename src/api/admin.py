@@ -80,6 +80,11 @@ def dashboard(user: Admin, db: Db) -> dict:
         }
 
     professionals = [person(p) for p in people if p.role == "professional"]
+    removed = list(db.scalars(
+        select(User)
+        .where(User.role == "professional", User.active.is_(False))
+        .order_by(User.id)
+    ))
     return {
         "counts": {
             "professionals": len(professionals),
@@ -91,6 +96,7 @@ def dashboard(user: Admin, db: Db) -> dict:
             ),
         },
         "professionals": professionals,
+        "removed": [person(p) for p in removed],
         # Names for patients with appointments or accounts.
         "patient_names": dict(db.execute(
             select(Patient.id, Patient.display_name).where(Patient.id.in_(

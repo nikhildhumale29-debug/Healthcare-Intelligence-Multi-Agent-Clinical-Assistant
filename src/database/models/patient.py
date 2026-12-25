@@ -54,6 +54,10 @@ class Patient(Base):
         nullable=True,
     )
 
+    phone: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    email: Mapped[str | None] = mapped_column(String(254), nullable=True)
+    address: Mapped[str | None] = mapped_column(Text, nullable=True)
+
     active: Mapped[bool] = mapped_column(
         Boolean,
         nullable=False,

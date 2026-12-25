@@ -23,6 +23,7 @@ type Appointment = {
 type Dashboard = {
   counts: Record<string, number>;
   professionals: Person[];
+  removed: Person[];
   patient_names: Record<string, string | null>;
   patients: Person[];
   appointments: Appointment[];
@@ -60,7 +61,9 @@ export function Admin() {
   if (error) return <p className="error">{error.message}</p>;
   if (!data) return <p>Loading...</p>;
 
-  const professionalById = (id: number) => data.professionals.find((p) => p.id === id);
+  // Old appointments still show the name of a doctor who has left.
+  const professionalById = (id: number) =>
+    [...data.professionals, ...data.removed].find((p) => p.id === id);
   const patientById = (id: number) => data.patients.find((p) => p.patient_id === id);
 
   const updateUser = (id: number, body: unknown) =>
@@ -75,6 +78,15 @@ export function Admin() {
     const email = window.prompt("New email (a password link is sent to it)", person.email);
     if (email !== null) {
       change.mutate({ path: `/admin/professionals/${person.id}/email`, body: { email }, method: "PUT" });
+    }
+  }
+
+  function removeDoctor(person: Person) {
+    const message =
+      `Remove ${nameOf(person)}? They can no longer log in. ` +
+      `Upcoming appointments that will be cancelled: ${person.upcoming}.`;
+    if (window.confirm(message)) {
+      change.mutate({ path: `/admin/professionals/${person.id}`, body: undefined, method: "DELETE" });
     }
   }
 
@@ -123,13 +135,40 @@ export function Admin() {
                 </td>
                 <td>
                   <button onClick={() => editName(p)}>Edit name</button>{" "}
-                  <button onClick={() => editEmail(p)}>Change email</button>
+                  <button onClick={() => editEmail(p)}>Change email</button>{" "}
+                  <button disabled={change.isPending} onClick={() => removeDoctor(p)}>Remove</button>
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
       </section>
+
+      {data.removed.length > 0 && (
+        <section className="card">
+          <h2>Doctors who left</h2>
+          <table>
+            <thead><tr><th>Name and email</th><th></th></tr></thead>
+            <tbody>
+              {data.removed.map((p) => (
+                <tr key={p.id}>
+                  <td>{nameOf(p)}</td>
+                  <td>
+                    <button disabled={change.isPending}
+                      onClick={() => change.mutate({
+                        path: `/admin/professionals/${p.id}/restore`,
+                        body: undefined,
+                        method: "POST",
+                      })}>
+                      Restore
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      )}
 
       <section className="card">
         <h2>Patient accounts</h2>

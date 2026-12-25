@@ -27,6 +27,7 @@ function links(user: User): { to: string; label: string; icon: keyof typeof ICON
       { to: "/admin", label: "Dashboard", icon: "dashboard" },
       { to: "/admin/calendar", label: "Appointments", icon: "calendar" },
       { to: "/admin/availability", label: "Availability", icon: "clock" },
+      { to: "/admin/patients", label: "Patients", icon: "people" },
     ];
   }
   if (user.role === "professional") {

@@ -13,6 +13,7 @@ def test_offers_the_expected_tools() -> None:
     assert {t.name for t in tools} == {
         "list_patients", "get_record", "ask_about_patient",
         "send_appointment_update",
+        "send_appointment_sms",
     }
 
 

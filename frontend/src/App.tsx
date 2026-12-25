@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { Navigate, Outlet, Route, Routes, useNavigate, useParams } from "react-router";
 import { Account } from "./Account";
 import { Admin } from "./Admin";
+import { AdminPatients } from "./AdminPatients";
 import { api, homeFor, useMe, type User } from "./api";
 import { Availability } from "./Availability";
 import { Calendar } from "./Calendar";
@@ -68,8 +69,8 @@ export function App() {
         <Route index element={<Admin />} />
         <Route path="availability" element={<Availability />} />
         <Route path="calendar" element={<Calendar />} />
-        {/* The backend refuses these unless emergency access is active. */}
-        <Route path="patients" element={<PatientList />} />
+        {/* The backend refuses record access unless emergency access is active. */}
+        <Route path="patients" element={<AdminPatients />} />
         <Route path="patients/:patientId" element={<Record />} />
       </Route>
       <Route path="*" element={<Navigate to="/login" replace />} />
