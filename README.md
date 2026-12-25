@@ -13,11 +13,12 @@ appointment management.
 |---|---|
 | Patient | See their own record, ask questions, stop or restart sharing |
 | Doctor (professional) | See shared records, ask questions, view "My calendar", change their email and password |
-| Admin | Book, reschedule and cancel appointments, set doctor hours, add doctors, choose the email sender |
+| Admin | Book, reschedule and cancel appointments, set doctor hours, add, remove and restore doctors, add patients, manage patient phone numbers, choose the email sender |
 | Pathology | Add test reports with a PDF (up to 5 MB); no access to medical records |
 
-Also: password reset by email, installable web app (PWA), simulated live
-readings through Kafka, and an MCP server for AI apps.
+Also: password reset by email, appointment SMS (test mode by default),
+installable web app (PWA), simulated live readings through Kafka, and an MCP
+server for AI apps.
 
 ## Technology
 
@@ -27,9 +28,10 @@ readings through Kafka, and an MCP server for AI apps.
 | Backend | Python, FastAPI, SQLAlchemy, Alembic |
 | Database | PostgreSQL with pgvector |
 | Sessions and limits | Redis |
-| AI | LangGraph, Gemini, RAG with Self-RAG checks |
+| AI | LangGraph, Gemini for chat and embeddings, RAG with Self-RAG checks |
 | Streaming | Apache Kafka |
 | Email (local test) | Mailpit |
+| SMS (optional) | Twilio |
 | Running | Docker Compose |
 
 ## Architecture
@@ -63,6 +65,7 @@ flowchart TD
     GE --> L
     CK --> L
     A --> E[Mailpit or SMTP server]
+    A --> T[SMS: test log or Twilio]
     P[Reading simulator] --> K[Kafka] --> N[Consumer] --> D
 ```
 
@@ -116,6 +119,20 @@ python scripts\reset_password.py
 
 An admin can also add a doctor on the dashboard. The doctor receives a one-time
 link, valid for 24 hours, to set a password.
+
+### When a doctor leaves
+
+**Remove** on the dashboard closes the account: the doctor is logged out and
+cannot log in, and their upcoming appointments are cancelled, logged and
+emailed to patients. The record is kept, so old appointments still show the
+name. **Restore** reopens the account and emails a new password link; cancelled
+appointments stay cancelled.
+
+### Patient phone numbers
+
+On the admin **Patients** page, use **Add**, **Edit** or **Remove** in the
+Phone column. New numbers need a country code, such as `+919876543210`.
+`python scripts\set_phone.py` does the same from PowerShell.
 
 ## Appointments
 
@@ -187,6 +204,35 @@ Notes:
 - Never commit `.env` or the app password. `.env` is in `.gitignore`.
 - Emails show times in UTC.
 
+## Appointment SMS
+
+A doctor (if the patient allows sharing) or an admin can text a patient about
+an appointment, through the MCP tool `send_appointment_sms` or
+`POST /api/v1/patients/{id}/appointment-sms`. The number is always the one
+saved for the patient, and each patient can get at most 5 messages an hour.
+Sending a message does not book or change an appointment.
+
+By default this is **test mode**: nothing is sent and the message is only
+logged.
+
+```powershell
+docker compose logs api
+```
+
+To send real messages through Twilio, set these in `.env` and restart:
+
+```
+SMS_MODE=twilio
+SMS_ALLOWED_NUMBERS=+919876543210
+TWILIO_ACCOUNT_SID=your-account-sid
+TWILIO_AUTH_TOKEN=your-auth-token
+TWILIO_FROM=your-twilio-number
+```
+
+Only numbers listed in `SMS_ALLOWED_NUMBERS` receive messages. Check Twilio's
+current prices and rules for your country first: a free trial may not allow
+your own message text. Real Twilio sending has not been tried in this project.
+
 ## Security
 
 - Argon2id password hashes and HTTP-only session cookies.
@@ -206,11 +252,11 @@ docker compose exec consumer python -m src.streaming.producer --patient 1
 
 ## MCP server
 
-`src/mcp/server.py` offers `list_patients`, `get_record`, `ask_about_patient`
-and `send_appointment_update`. It signs in as one user, so the same access
-rules apply. An admin login can only use the appointment email tool, unless
-emergency access is active. That tool sends an email and does not save an
-appointment.
+`src/mcp/server.py` offers `list_patients`, `get_record`, `ask_about_patient`,
+`send_appointment_update` (email) and `send_appointment_sms`. It signs in as
+one user, so the same access rules apply. An admin login can only use the two
+message tools, unless emergency access is active. Those tools send a message
+and do not save an appointment.
 
 ```json
 {
